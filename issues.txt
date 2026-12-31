@@ -1,6 +1,8 @@
 Pixelacrity 0.4.8 Issues
 ------------------------
 
+[ ]Color palette and selections no longer render.
+
 [ ]Pasting a resized floating selection should keep the time-of-copy size.
 
 [ ]'Save As' default filename seems incorrect.
