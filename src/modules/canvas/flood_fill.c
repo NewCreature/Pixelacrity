@@ -6,52 +6,52 @@
 #include "modules/queue.h"
 #include "flood_fill.h"
 
-static ALLEGRO_COLOR get_pixel(PA_CANVAS * cp, int layer, int x, int y, ALLEGRO_BITMAP ** current_bp, int * ox, int * oy)
+static ALLEGRO_COLOR get_pixel(PA_CANVAS * cp, int layer, int x, int y, T3F_BITMAP ** current_bp, int * ox, int * oy)
 {
 	*current_bp = cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size];
 	*ox = x % cp->bitmap_size;
 	*oy = y % cp->bitmap_size;
 
-	if(!al_is_bitmap_locked(*current_bp))
+	if(!al_is_bitmap_locked((*current_bp)->bitmap))
 	{
-		al_lock_bitmap(*current_bp, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
+		al_lock_bitmap((*current_bp)->bitmap, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
 	}
-	return al_get_pixel(*current_bp, *ox, *oy);
+	return al_get_pixel((*current_bp)->bitmap, *ox, *oy);
 }
 
 static ALLEGRO_COLOR get_pixel_2(PA_CANVAS * cp, int layer, int x, int y)
 {
-	ALLEGRO_BITMAP * current_bp = cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size];
+	T3F_BITMAP * current_bp = cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size];
 	int ox = x % cp->bitmap_size;
 	int oy = y % cp->bitmap_size;
 
 	if(current_bp)
 	{
-		if(!al_is_bitmap_locked(current_bp))
+		if(!al_is_bitmap_locked(current_bp->bitmap))
 		{
-			al_lock_bitmap(current_bp, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
+			al_lock_bitmap(current_bp->bitmap, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
 		}
-		return al_get_pixel(current_bp, ox, oy);
+		return al_get_pixel(current_bp->bitmap, ox, oy);
 	}
 	return al_map_rgba_f(0.0, 0.0, 0.0, 0.0);
 }
 
-static void put_pixel(PA_CANVAS * cp, int layer, int ox, int oy, ALLEGRO_COLOR color, ALLEGRO_BITMAP * current_bp)
+static void put_pixel(PA_CANVAS * cp, int layer, int ox, int oy, ALLEGRO_COLOR color, T3F_BITMAP * current_bp)
 {
-	al_set_target_bitmap(current_bp);
+	al_set_target_bitmap(current_bp->bitmap);
 	al_put_pixel(ox, oy, color);
 }
 
 static void put_pixel_2(PA_CANVAS * cp, int layer, int x, int y, ALLEGRO_COLOR color)
 {
 	pa_expand_canvas(cp, layer, x, y);
-	al_set_target_bitmap(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size]);
+	al_set_target_bitmap(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size]->bitmap);
 	al_put_pixel(x % cp->bitmap_size, y % cp->bitmap_size, color);
 }
 
 static void unlock_canvas_layer(PA_CANVAS * cp, int layer)
 {
-	ALLEGRO_BITMAP * current_bp;
+	T3F_BITMAP * current_bp;
 	int i, j;
 
 	for(i = 0; i < cp->layer_height; i++)
@@ -59,15 +59,15 @@ static void unlock_canvas_layer(PA_CANVAS * cp, int layer)
 		for(j = 0; j < cp->layer_width; j++)
 		{
 			current_bp = cp->layer[layer]->bitmap[i][j];
-			if(current_bp && al_is_bitmap_locked(current_bp))
+			if(current_bp && al_is_bitmap_locked(current_bp->bitmap))
 			{
-				al_unlock_bitmap(current_bp);
+				al_unlock_bitmap(current_bp->bitmap);
 			}
 		}
 	}
 }
 
-static ALLEGRO_BITMAP * get_canvas_tile(PA_CANVAS * cp, int layer, int x, int y)
+static T3F_BITMAP * get_canvas_tile(PA_CANVAS * cp, int layer, int x, int y)
 {
 	int tx, ty;
 
@@ -87,8 +87,8 @@ bool pa_flood_fill_canvas(PA_CANVAS * cp, int layer, int start_x, int start_y, A
 	ALLEGRO_COLOR old_color;
 	ALLEGRO_COLOR current_color;
 	ALLEGRO_STATE old_state;
-	ALLEGRO_BITMAP * bp;
-	ALLEGRO_BITMAP * current_bp;
+	T3F_BITMAP * bp;
+	T3F_BITMAP * current_bp;
 	int x, y, ox, oy;
 	bool ret = true;
 
@@ -276,22 +276,22 @@ bool pa_flood_fill_canvas_area(PA_CANVAS * cp, int layer, int left, int top, int
 	return ret;
 }
 
-static void replace_bitmap_color(ALLEGRO_BITMAP * bp, ALLEGRO_COLOR original_color, ALLEGRO_COLOR new_color, int offset_x, int offset_y, int left, int top, int right, int bottom, PA_QUEUE * out_qp)
+static void replace_bitmap_color(T3F_BITMAP * bp, ALLEGRO_COLOR original_color, ALLEGRO_COLOR new_color, int offset_x, int offset_y, int left, int top, int right, int bottom, PA_QUEUE * out_qp)
 {
 	ALLEGRO_STATE old_state;
 	int i, j;
 	ALLEGRO_COLOR c;
 
 	al_store_state(&old_state, ALLEGRO_STATE_TARGET_BITMAP);
-	al_lock_bitmap(bp, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
-	al_set_target_bitmap(bp);
-	for(i = 0; i < al_get_bitmap_height(bp); i++)
+	al_lock_bitmap(bp->bitmap, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READWRITE);
+	al_set_target_bitmap(bp->bitmap);
+	for(i = 0; i < al_get_bitmap_height(bp->bitmap); i++)
 	{
-		for(j = 0; j < al_get_bitmap_width(bp); j++)
+		for(j = 0; j < al_get_bitmap_width(bp->bitmap); j++)
 		{
 			if(offset_x + j >= left && offset_x + j <= right && offset_y + i >= top && offset_y + i <= bottom)
 			{
-				c = al_get_pixel(bp, j, i);
+				c = al_get_pixel(bp->bitmap, j, i);
 				if(pa_color_equal(c, original_color))
 				{
 					al_put_pixel(j, i, new_color);
@@ -300,7 +300,7 @@ static void replace_bitmap_color(ALLEGRO_BITMAP * bp, ALLEGRO_COLOR original_col
 			}
 		}
 	}
-	al_unlock_bitmap(bp);
+	al_unlock_bitmap(bp->bitmap);
 	al_restore_state(&old_state);
 }
 
@@ -355,7 +355,7 @@ void pa_flood_fill_canvas_from_queue(PA_CANVAS * cp, int layer, ALLEGRO_COLOR co
 	ALLEGRO_STATE old_state;
 	PA_QUEUE_NODE * current_node;
 	ALLEGRO_COLOR current_color;
-	ALLEGRO_BITMAP * current_bp;
+	T3F_BITMAP * current_bp;
 	int ox, oy;
 
 	al_store_state(&old_state, ALLEGRO_STATE_TARGET_BITMAP);

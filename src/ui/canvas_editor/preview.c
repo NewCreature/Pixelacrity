@@ -53,7 +53,7 @@ void pa_destroy_canvas_editor_preview(PA_CANVAS_EDITOR_PREVIEW * pp)
 {
 	if(pp->background_bitmap)
 	{
-		al_destroy_bitmap(pp->background_bitmap);
+		t3f_destroy_bitmap(pp->background_bitmap);
 	}
   if(pp->bitmap)
   {

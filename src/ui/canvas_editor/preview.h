@@ -7,7 +7,7 @@ typedef struct
 {
 
   ALLEGRO_BITMAP * bitmap;
-  ALLEGRO_BITMAP * background_bitmap;
+  T3F_BITMAP * background_bitmap;
   ALLEGRO_BITMAP * overlay;
   int background_scale;
   int width, height;

@@ -110,7 +110,7 @@ typedef struct
 	ALLEGRO_BITMAP * old_brush;
 	int brush_size;
 	ALLEGRO_BITMAP * color_scratch_bitmap;
-	ALLEGRO_BITMAP * bg_bitmap;
+	T3F_BITMAP * bg_bitmap;
 	PA_CANVAS_EDITOR_PREVIEW * preview;
 	PA_CLIPBOARD_DATA clipboard;
 	PA_GRID_DATA grid[PA_MAX_GRIDS];

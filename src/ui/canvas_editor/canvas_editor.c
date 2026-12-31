@@ -96,7 +96,7 @@ PA_CANVAS_EDITOR * pa_create_canvas_editor(PA_CANVAS * cp)
 	t3f_debug_message("Use alpha blend shader\n");
 	al_use_shader(cep->standard_shader);
 
-	cep->view = t3f_create_view(0, 0, al_get_display_width(t3f_display), al_get_display_height(t3f_display), al_get_display_width(t3f_display) / 2, al_get_display_height(t3f_display) / 2, T3F_NO_SCALE);
+	cep->view = t3f_create_view(NULL, 0, 0, al_get_display_width(t3f_display), al_get_display_height(t3f_display), al_get_display_width(t3f_display) / 2, al_get_display_height(t3f_display) / 2, T3F_NO_SCALE);
 	if(!cep->view)
 	{
 		goto fail;
@@ -172,7 +172,7 @@ void pa_destroy_canvas_editor(PA_CANVAS_EDITOR * cep)
 	}
 	if(cep->bg_bitmap)
 	{
-		al_destroy_bitmap(cep->bg_bitmap);
+		t3f_destroy_bitmap(cep->bg_bitmap);
 	}
 	if(cep->view)
 	{
@@ -595,27 +595,27 @@ void pa_canvas_editor_update_pick_colors(PA_CANVAS_EDITOR * cep)
 	}
 }
 
-static bool blank_bitmap(ALLEGRO_BITMAP * bp)
+static bool blank_bitmap(T3F_BITMAP * bp)
 {
 	int i, j;
 	ALLEGRO_COLOR color;
 	unsigned char r, g, b, a;
 
-	al_lock_bitmap(bp, ALLEGRO_LOCK_READONLY, ALLEGRO_PIXEL_FORMAT_ANY);
-	for(i = 0; i < al_get_bitmap_height(bp); i++)
+	al_lock_bitmap(bp->bitmap, ALLEGRO_LOCK_READONLY, ALLEGRO_PIXEL_FORMAT_ANY);
+	for(i = 0; i < al_get_bitmap_height(bp->bitmap); i++)
 	{
-		for(j = 0; j < al_get_bitmap_width(bp); j++)
+		for(j = 0; j < al_get_bitmap_width(bp->bitmap); j++)
 		{
-			color = al_get_pixel(bp, j, i);
+			color = al_get_pixel(bp->bitmap, j, i);
 			al_unmap_rgba(color, &r, &g, &b, &a);
 			if(a > 0)
 			{
-				al_unlock_bitmap(bp);
+				al_unlock_bitmap(bp->bitmap);
 				return false;
 			}
 		}
 	}
-	al_unlock_bitmap(bp);
+	al_unlock_bitmap(bp->bitmap);
 	return true;
 }
 
@@ -659,7 +659,7 @@ void pa_optimize_canvas(PA_CANVAS_EDITOR * cep, int skip_x, int skip_y)
 					}
 					else
 					{
-						al_destroy_bitmap(cep->canvas->layer[i]->bitmap[j][k]);
+						t3f_destroy_bitmap(cep->canvas->layer[i]->bitmap[j][k]);
 						cep->canvas->layer[i]->bitmap[j][k] = NULL;
 					}
 				}

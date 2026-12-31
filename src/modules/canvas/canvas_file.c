@@ -10,6 +10,7 @@ static bool load_canvas_full_f_1(PA_CANVAS * cp, ALLEGRO_FILE * fp, const char *
 	int max_layers;
 	int i, j, k;
 	char load;
+	ALLEGRO_BITMAP * bp;
 
 	t3f_debug_message("Enter load_canvas_fill_f()\n");
 	cp->layer_width = al_fread32le(fp);
@@ -29,7 +30,12 @@ static bool load_canvas_full_f_1(PA_CANVAS * cp, ALLEGRO_FILE * fp, const char *
 				load = al_fgetc(fp);
 				if(load)
 				{
-					cp->layer[i]->bitmap[j][k] = al_load_bitmap_flags_f(fp, format, ALLEGRO_NO_PREMULTIPLIED_ALPHA);
+					bp = al_load_bitmap_flags_f(fp, format, ALLEGRO_NO_PREMULTIPLIED_ALPHA);
+					if(!bp)
+					{
+						goto fail;
+					}
+					cp->layer[i]->bitmap[j][k] = t3f_encapsulate_bitmap(bp);
 					if(!cp->layer[i]->bitmap[j][k])
 					{
 						goto fail;
@@ -88,6 +94,7 @@ static bool load_canvas_full_f(PA_CANVAS * cp, ALLEGRO_FILE * fp, const char * f
 	int max_layers;
 	int i, j, k;
 	char load;
+	ALLEGRO_BITMAP * bp;
 
 	t3f_debug_message("Enter load_canvas_fill_f()\n");
 	cp->layer_width = al_fread32le(fp);
@@ -112,7 +119,12 @@ static bool load_canvas_full_f(PA_CANVAS * cp, ALLEGRO_FILE * fp, const char * f
 				load = al_fgetc(fp);
 				if(load)
 				{
-					cp->layer[i]->bitmap[j][k] = al_load_bitmap_flags_f(fp, format, ALLEGRO_NO_PREMULTIPLIED_ALPHA);
+					bp = al_load_bitmap_flags_f(fp, format, ALLEGRO_NO_PREMULTIPLIED_ALPHA);
+					if(!bp)
+					{
+						goto fail;
+					}
+					cp->layer[i]->bitmap[j][k] = t3f_encapsulate_bitmap(bp);
 					if(!cp->layer[i]->bitmap[j][k])
 					{
 						goto fail;
@@ -403,7 +415,7 @@ static bool save_canvas_full_f(PA_CANVAS * cp, ALLEGRO_FILE * fp, const char * f
 					{
 						goto fail;
 					}
-					if(!al_save_bitmap_f(fp, format, cp->layer[i]->bitmap[j][k]))
+					if(!al_save_bitmap_f(fp, format, cp->layer[i]->bitmap[j][k]->bitmap))
 					{
 						goto fail;
 					}

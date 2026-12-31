@@ -38,7 +38,7 @@ void pa_canvas_editor_MSG_WHEEL(T3GUI_ELEMENT * d, int c)
 
 	pa_update_mouse_variables(canvas_editor);
 
-	if(t3f_key[ALLEGRO_KEY_LSHIFT] || t3f_key[ALLEGRO_KEY_RSHIFT])
+	if(t3f_key_held(ALLEGRO_KEY_LSHIFT) || t3f_key_held(ALLEGRO_KEY_RSHIFT))
 	{
 		if(c < 0)
 		{
@@ -61,7 +61,7 @@ void pa_canvas_editor_MSG_WHEEL(T3GUI_ELEMENT * d, int c)
 		{
 			if(canvas_editor->view_zoom > 1)
 			{
-				if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND])
+				if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND))
 				{
 					new_zoom = canvas_editor->view_zoom - 1;
 				}
@@ -74,7 +74,7 @@ void pa_canvas_editor_MSG_WHEEL(T3GUI_ELEMENT * d, int c)
 		}
 		else if(c > 0)
 		{
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND))
 			{
 				new_zoom = canvas_editor->view_zoom + 1;
 			}

@@ -5,8 +5,8 @@
 #include "instance.h"
 #include "color.h"
 
-static ALLEGRO_BITMAP * color_texture = NULL;
-static ALLEGRO_BITMAP * color_background = NULL;
+static T3F_BITMAP * color_texture = NULL;
+static T3F_BITMAP * color_background = NULL;
 static T3F_ATLAS * color_atlas;
 
 PA_GUI_COLOR_DATA * pa_create_gui_color_data(ALLEGRO_COLOR * color, PA_COLOR_INFO * color_info, PA_COLOR_INFO * left_color, PA_COLOR_INFO * right_color, ALLEGRO_COLOR * left_target_color, ALLEGRO_COLOR * right_target_color, ALLEGRO_COLOR * hover_target_color, int * left_clicked, int * right_clicked, int button)
@@ -83,7 +83,7 @@ void pa_drop_or_swap_gui_color_data(PA_GUI_COLOR_DATA * sdp, PA_GUI_COLOR_DATA *
 		{
 			ddp->color_info->base_color = *dcol;
 		}
-		if(!t3f_key[ALLEGRO_KEY_LSHIFT] && !t3f_key[ALLEGRO_KEY_RSHIFT])
+		if(!t3f_key_held(ALLEGRO_KEY_LSHIFT) && !t3f_key_held(ALLEGRO_KEY_RSHIFT))
 		{
 			*scol = tcol;
 			if(sdp->color_info)
@@ -138,8 +138,8 @@ int pa_gui_color_proc(int msg, T3GUI_ELEMENT * d, int c)
 				color_atlas = t3f_create_atlas(32, 32);
 				if(color_atlas)
 				{
-					t3f_add_bitmap_to_atlas(color_atlas, &color_texture, T3F_ATLAS_TILE);
-					t3f_add_bitmap_to_atlas(color_atlas, &color_background, T3F_ATLAS_TILE);
+					t3f_add_bitmap_to_atlas(color_atlas, &(color_texture->bitmap), T3F_ATLAS_TILE);
+					t3f_add_bitmap_to_atlas(color_atlas, &(color_background->bitmap), T3F_ATLAS_TILE);
 				}
 			}
 			d->id1 = 0;
@@ -182,7 +182,7 @@ int pa_gui_color_proc(int msg, T3GUI_ELEMENT * d, int c)
 					}
 					else
 					{
-						if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND])
+						if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND))
 						{
 							if(c == 1 && color_data->left_target_color)
 							{
@@ -244,8 +244,8 @@ int pa_gui_color_proc(int msg, T3GUI_ELEMENT * d, int c)
 			if(!(d->flags & D_DISABLED))
 			{
 				ALLEGRO_COLOR color = color_data->color_info ? color_data->color_info->color : *(color_data->color);
-				al_draw_tinted_scaled_bitmap(color_background, t3f_color_white, 0, 0, al_get_bitmap_width(color_background), al_get_bitmap_height(color_background), d->x, d->y, d->w, d->h, 0);
-				al_draw_tinted_scaled_bitmap(color_texture, color, 0, 0, al_get_bitmap_width(color_background), al_get_bitmap_height(color_background), d->x, d->y, d->w, d->h, 0);
+				t3f_draw_scaled_bitmap(color_background, t3f_color_white, color_background->target_width, color_background->target_height, d->x, d->y, 0, 0);
+				t3f_draw_scaled_bitmap(color_texture, color, color_background->target_width, color_background->target_height, d->x, d->y, 0, 0);
 				if(d->flags & D_SELECTED)
 				{
 					draw_nine_patch_bitmap(d->theme->state[0].bitmap[0], t3f_color_white, d->x, d->y, d->w, d->h);

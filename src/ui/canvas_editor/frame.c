@@ -32,7 +32,7 @@ void pa_update_hover_frame(PA_CANVAS_EDITOR * cep, T3GUI_ELEMENT * d)
 
 	if(cep->current_tool == PA_TOOL_FRAME && cep->tool_state == PA_TOOL_STATE_OFF)
 	{
-		if(t3f_key[ALLEGRO_KEY_LSHIFT] || t3f_key[ALLEGRO_KEY_RSHIFT])
+		if(t3f_key_held(ALLEGRO_KEY_LSHIFT) || t3f_key_held(ALLEGRO_KEY_RSHIFT))
 		{
 			cep->hover_frame = -1;
 		}
@@ -55,7 +55,7 @@ void pa_update_hover_frame(PA_CANVAS_EDITOR * cep, T3GUI_ELEMENT * d)
 		{
 			memcpy(&old_box, &cep->canvas->frame[cep->hover_frame]->box, sizeof(PA_BOX));
 			pa_update_box_handles(&cep->canvas->frame[cep->hover_frame]->box, cep->view_x, cep->view_y, cep->view_zoom, cep->selection.bitmap_stack);
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				snap = true;
 			}
@@ -81,9 +81,9 @@ void pa_update_hover_frame(PA_CANVAS_EDITOR * cep, T3GUI_ELEMENT * d)
 				cep->want_cursor = ALLEGRO_SYSTEM_MOUSE_CURSOR_PRECISION;
 			}
 		}
-		if(!cep->selection.bitmap_stack && !t3f_key[ALLEGRO_KEY_LCTRL] && !t3f_key[ALLEGRO_KEY_RCTRL] && !t3f_key[ALLEGRO_KEY_COMMAND] && (cep->canvas->frame[cep->hover_frame]->box.start_x != old_box.start_x || cep->canvas->frame[cep->hover_frame]->box.start_y != old_box.start_y))
+		if(!cep->selection.bitmap_stack && !t3f_key_held(ALLEGRO_KEY_LCTRL) && !t3f_key_held(ALLEGRO_KEY_RCTRL) && !t3f_key_held(ALLEGRO_KEY_COMMAND) && (cep->canvas->frame[cep->hover_frame]->box.start_x != old_box.start_x || cep->canvas->frame[cep->hover_frame]->box.start_y != old_box.start_y))
 		{
-			if(cep->canvas->frame[cep->hover_frame]->box.state == PA_BOX_STATE_MOVING && (t3f_key[ALLEGRO_KEY_ALT] || t3f_key[ALLEGRO_KEY_ALTGR]))
+			if(cep->canvas->frame[cep->hover_frame]->box.state == PA_BOX_STATE_MOVING && (t3f_key_held(ALLEGRO_KEY_ALT) || t3f_key_held(ALLEGRO_KEY_ALTGR)))
 			{
 				memcpy(&cep->canvas->frame[cep->hover_frame]->box, &old_box, sizeof(PA_BOX));
 				pa_float_frame(cep, cep->hover_frame);

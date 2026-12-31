@@ -46,7 +46,7 @@ static PA_CANVAS_FRAME * pa_create_canvas_frame(const char * name, int x, int y,
 	return NULL;
 }
 
-static void destroy_bitmap_array(ALLEGRO_BITMAP *** bp, int width, int height)
+static void destroy_bitmap_array(T3F_BITMAP *** bp, int width, int height)
 {
 	int i;
 
@@ -63,25 +63,25 @@ static void destroy_bitmap_array(ALLEGRO_BITMAP *** bp, int width, int height)
 	}
 }
 
-static ALLEGRO_BITMAP *** create_bitmap_array(int width, int height)
+static T3F_BITMAP *** create_bitmap_array(int width, int height)
 {
-	ALLEGRO_BITMAP *** bp;
+	T3F_BITMAP *** bp;
 	int i;
 
-	bp = malloc(sizeof(ALLEGRO_BITMAP **) * height);
+	bp = malloc(sizeof(T3F_BITMAP **) * height);
 	if(!bp)
 	{
 		goto fail;
 	}
-	memset(bp, 0, sizeof(ALLEGRO_BITMAP **) * height);
+	memset(bp, 0, sizeof(T3F_BITMAP **) * height);
 	for(i = 0; i < height; i++)
 	{
-		bp[i] = malloc(sizeof(ALLEGRO_BITMAP *) * width);
+		bp[i] = malloc(sizeof(T3F_BITMAP *) * width);
 		if(!bp[i])
 		{
 			goto fail;
 		}
-		memset(bp[i], 0, sizeof(ALLEGRO_BITMAP *) * width);
+		memset(bp[i], 0, sizeof(T3F_BITMAP *) * width);
 	}
 	return bp;
 
@@ -131,7 +131,7 @@ void pa_destroy_canvas(PA_CANVAS * cp)
 								{
 									if(cp->layer[i]->bitmap[j][k])
 									{
-										al_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
+										t3f_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
 									}
 								}
 							}
@@ -290,7 +290,7 @@ bool pa_remove_canvas_frame(PA_CANVAS * cp, int frame)
 	return false;
 }
 
-static ALLEGRO_BITMAP * get_bitmap(PA_CANVAS * cp, int layer, int x, int y)
+static T3F_BITMAP * get_bitmap(PA_CANVAS * cp, int layer, int x, int y)
 {
 	if(x >= 0 && x < cp->layer_width && y >= 0 && y < cp->layer_height)
 	{
@@ -301,7 +301,7 @@ static ALLEGRO_BITMAP * get_bitmap(PA_CANVAS * cp, int layer, int x, int y)
 
 void pa_shift_canvas_bitmap_array(PA_CANVAS * cp, int shift_x, int shift_y)
 {
-	ALLEGRO_BITMAP *** bitmap;
+	T3F_BITMAP *** bitmap;
 	int new_width, new_height;
 	int i, j, k;
 	int tx, ty;
@@ -327,7 +327,7 @@ void pa_shift_canvas_bitmap_array(PA_CANVAS * cp, int shift_x, int shift_y)
 					{
 						if(cp->layer[i]->bitmap[j][k])
 						{
-							al_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
+							t3f_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
 							cp->layer[i]->bitmap[j][k] = NULL;
 						}
 					}
@@ -359,7 +359,7 @@ void pa_shift_canvas_bitmap_array(PA_CANVAS * cp, int shift_x, int shift_y)
 
 bool pa_resize_canvas_bitmap_array(PA_CANVAS * cp, int width, int height)
 {
-	ALLEGRO_BITMAP *** bitmap;
+	T3F_BITMAP *** bitmap;
 	int i, j, k;
 
 	t3f_debug_message("Enter pa_resize_canvas_bitmap_array()\n");
@@ -388,7 +388,7 @@ bool pa_resize_canvas_bitmap_array(PA_CANVAS * cp, int width, int height)
 				{
 					if(cp->layer[i]->bitmap[j][k])
 					{
-						al_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
+						t3f_destroy_bitmap(cp->layer[i]->bitmap[j][k]);
 					}
 				}
 			}
@@ -406,11 +406,11 @@ bool pa_resize_canvas_bitmap_array(PA_CANVAS * cp, int width, int height)
 	return true;
 }
 
-static void clear_bitmap(ALLEGRO_BITMAP * bp)
+static void clear_bitmap(T3F_BITMAP * bp)
 {
-	al_set_target_bitmap(bp);
+	al_set_target_bitmap(bp->bitmap);
 	al_set_blender(ALLEGRO_ADD, ALLEGRO_ONE, ALLEGRO_ZERO);
-	al_draw_filled_rectangle(0, 0, al_get_bitmap_width(bp), al_get_bitmap_height(bp), al_map_rgba_f(0.0, 0.0, 0.0, 0.0));
+	al_draw_filled_rectangle(0, 0, al_get_bitmap_width(bp->bitmap), al_get_bitmap_height(bp->bitmap), al_map_rgba_f(0.0, 0.0, 0.0, 0.0));
 }
 
 bool pa_expand_canvas(PA_CANVAS * cp, int layer, int x, int y)
@@ -427,7 +427,7 @@ bool pa_expand_canvas(PA_CANVAS * cp, int layer, int x, int y)
 		t3f_debug_message("Expand canvas %d %d\n", x, y);
 		al_store_state(&old_state, ALLEGRO_STATE_NEW_BITMAP_PARAMETERS | ALLEGRO_STATE_TARGET_BITMAP | ALLEGRO_STATE_BLENDER);
 		al_set_new_bitmap_flags(0);
-		cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size] = al_create_bitmap(cp->bitmap_size, cp->bitmap_size);
+		cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size] = t3f_create_bitmap(cp->bitmap_size, cp->bitmap_size, -1, -1, 0);
 		if(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size])
 		{
 			clear_bitmap(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size]);

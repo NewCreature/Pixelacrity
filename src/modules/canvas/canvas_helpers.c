@@ -19,7 +19,7 @@ static int get_canvas_alpha(PA_CANVAS * cp, int layer, int x, int y)
 	{
 		offset_x = cp->bitmap_size * tile_x;
 		offset_y = cp->bitmap_size * tile_y;
-		color = al_get_pixel(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size], x - offset_x, y - offset_y);
+		color = al_get_pixel(cp->layer[layer]->bitmap[y / cp->bitmap_size][x / cp->bitmap_size]->bitmap, x - offset_x, y - offset_y);
 		al_unmap_rgba(color, &r, &r, &r, &a);
 		if(a > 0)
 		{
@@ -45,7 +45,7 @@ void pa_calculate_canvas_layer_dimensions(PA_CANVAS * cp, int layer, int * offse
 			need_check = false;
 			if(cp->layer[layer]->bitmap[j][k])
 			{
-				al_lock_bitmap(cp->layer[layer]->bitmap[j][k], ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READONLY);
+				al_lock_bitmap(cp->layer[layer]->bitmap[j][k]->bitmap, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_READONLY);
 				need_check = true;
 			}
 			if(need_check)
@@ -80,7 +80,7 @@ void pa_calculate_canvas_layer_dimensions(PA_CANVAS * cp, int layer, int * offse
 			}
 			if(cp->layer[layer]->bitmap[j][k])
 			{
-				al_unlock_bitmap(cp->layer[layer]->bitmap[j][k]);
+				al_unlock_bitmap(cp->layer[layer]->bitmap[j][k]->bitmap);
 			}
 		}
 	}
@@ -198,13 +198,13 @@ void pa_draw_canvas_layer(PA_CANVAS * cp, int layer, int flags, ALLEGRO_BITMAP *
 			{
 				x = k * cp->bitmap_size - offset_x;
 				y = j * cp->bitmap_size - offset_y;
-				al_draw_bitmap(cp->layer[layer]->bitmap[j][k], x, y, 0);
+				al_draw_bitmap(cp->layer[layer]->bitmap[j][k]->bitmap, x, y, 0);
 			}
 		}
 	}
 }
 
-static void draw_background(ALLEGRO_BITMAP * bp, int x, int y, int width, int height, int scale)
+static void draw_background(T3F_BITMAP * bp, int x, int y, int width, int height, int scale)
 {
 	int i, j;
 	int tw, th;
@@ -410,7 +410,7 @@ void pa_draw_primitive_to_canvas(PA_CANVAS * cp, int layer, int x1, int y1, int 
 			pa_expand_canvas(cp, layer, j * cp->bitmap_size, i * cp->bitmap_size);
 			if(cp->layer[layer]->bitmap[i][j])
 			{
-				al_set_target_bitmap(cp->layer[layer]->bitmap[i][j]);
+				al_set_target_bitmap(cp->layer[layer]->bitmap[i][j]->bitmap);
 				if(shader)
 				{
 					al_use_shader(shader);
@@ -476,7 +476,7 @@ ALLEGRO_COLOR pa_get_canvas_pixel(PA_CANVAS * cp, int layer, int x, int y, ALLEG
 	}
 	else if(layer < cp->layer_max && tx >= 0 && tx < cp->layer_width && ty >= 0 && ty < cp->layer_height && cp->layer[layer]->bitmap && cp->layer[layer]->bitmap[ty][tx])
 	{
-		return al_get_pixel(cp->layer[layer]->bitmap[ty][tx], x % cp->bitmap_size, y % cp->bitmap_size);
+		return al_get_pixel(cp->layer[layer]->bitmap[ty][tx]->bitmap, x % cp->bitmap_size, y % cp->bitmap_size);
 	}
 	return al_map_rgba_f(0.0, 0.0, 0.0, 0.0);
 }

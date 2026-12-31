@@ -280,7 +280,7 @@ bool pa_apply_tool_undo(PA_CANVAS_EDITOR * cep, ALLEGRO_FILE * fp, const char * 
 			{
 				if(cep->canvas->layer[layer]->bitmap[i][j])
 				{
-					al_destroy_bitmap(cep->canvas->layer[layer]->bitmap[i][j]);
+					t3f_destroy_bitmap(cep->canvas->layer[layer]->bitmap[i][j]);
 					cep->canvas->layer[layer]->bitmap[i][j] = NULL;
 				}
 			}

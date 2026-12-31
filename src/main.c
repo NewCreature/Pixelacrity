@@ -74,10 +74,7 @@ void app_event_handler(ALLEGRO_EVENT * event, void * data)
 			}
 			else
 			{
-				for(i = 0; i < ALLEGRO_KEY_MAX; i++)
-				{
-					t3f_key[i] = 0;
-				}
+				t3f_clear_key_states();
 			}
 			break;
 		}

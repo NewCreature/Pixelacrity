@@ -65,26 +65,26 @@ void pa_turn_bitmap(ALLEGRO_BITMAP ** bp, int amount)
 	al_restore_state(&old_state);
 }
 
-ALLEGRO_BITMAP * pa_make_checkerboard_bitmap(ALLEGRO_COLOR c1, ALLEGRO_COLOR c2)
+T3F_BITMAP * pa_make_checkerboard_bitmap(ALLEGRO_COLOR c1, ALLEGRO_COLOR c2)
 {
 	ALLEGRO_STATE old_state;
 	ALLEGRO_TRANSFORM identity;
-	ALLEGRO_BITMAP * bp;
+	T3F_BITMAP * bp;
 
 	al_store_state(&old_state, ALLEGRO_STATE_NEW_BITMAP_PARAMETERS | ALLEGRO_STATE_TARGET_BITMAP | ALLEGRO_STATE_TRANSFORM);
 	al_set_new_bitmap_flags(0);
-	bp = al_create_bitmap(2, 2);
+	bp = t3f_create_bitmap(2, 2, -1, -1, 0);
 	if(bp)
 	{
-		al_set_target_bitmap(bp);
+		al_set_target_bitmap(bp->bitmap);
 		al_identity_transform(&identity);
 		al_use_transform(&identity);
-		al_lock_bitmap(bp, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_WRITEONLY);
+		al_lock_bitmap(bp->bitmap, ALLEGRO_PIXEL_FORMAT_ANY, ALLEGRO_LOCK_WRITEONLY);
 		al_put_pixel(0, 0, c1);
 		al_put_pixel(0, 1, c2);
 		al_put_pixel(1, 0, c2);
 		al_put_pixel(1, 1, c1);
-		al_unlock_bitmap(bp);
+		al_unlock_bitmap(bp->bitmap);
 	}
 	al_restore_state(&old_state);
 	return bp;
@@ -210,7 +210,7 @@ void pa_unpremultiply_bitmap_alpha(ALLEGRO_BITMAP * bp)
 	al_restore_state(&old_state);
 }
 
-void pa_draw_tiled_background(ALLEGRO_BITMAP * bp, int x, int y, int width, int height, int scale)
+void pa_draw_tiled_background(T3F_BITMAP * bp, int x, int y, int width, int height, int scale)
 {
 	int i, j;
 	int tw, th;

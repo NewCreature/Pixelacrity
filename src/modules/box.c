@@ -412,7 +412,7 @@ void pa_box_logic(PA_BOX * bp, int view_x, int view_y, int view_zoom, int offset
 				*bp->handle[bp->hover_handle].link_y = (bp->handle[bp->hover_handle].screen_y) / view_zoom + view_y;
 				bp->handle[bp->hover_handle].screen_y = (*bp->handle[bp->hover_handle].link_y - view_y) * view_zoom + bp->handle[bp->hover_handle].offset_y;
 			}
-			if(bp->aspect_ratio > 0.0 && (t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND]))
+			if(bp->aspect_ratio > 0.0 && (t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND)))
 			{
 				enforce_box_aspect_ratio(bp);
 			}
@@ -464,7 +464,7 @@ void pa_box_render(PA_BOX * bp, int style, int view_x, int view_y, int view_zoom
 				{
 					start_x = (*bp->handle[i].link_x - view_x) * view_zoom;
 					start_y = (*bp->handle[i].link_y - view_y) * view_zoom;
-					t3f_draw_bitmap(handle_bitmap, (i == bp->hover_handle && bp->state != PA_BOX_STATE_DRAWING) ? al_map_rgba_f(0.0, 1.0, 0.0, 1.0) : t3f_color_white, bp->handle[i].screen_x + offset_x - peg_offset, bp->handle[i].screen_y + offset_y - peg_offset, 0, 0);
+					al_draw_tinted_bitmap(handle_bitmap, (i == bp->hover_handle && bp->state != PA_BOX_STATE_DRAWING) ? al_map_rgba_f(0.0, 1.0, 0.0, 1.0) : t3f_color_white, bp->handle[i].screen_x + offset_x - peg_offset, bp->handle[i].screen_y + offset_y - peg_offset, 0);
 				}
 			}
 		}

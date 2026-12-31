@@ -15,7 +15,7 @@ void pa_tool_filled_oval_logic(PA_CANVAS_EDITOR * cep)
 	cep->end_y = cep->hover_y - cep->view_y;
 
 	/* apply constraint if user is pressing Control */
-	if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+	if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 	{
 		pa_snap_coordinates(cep->start_x, cep->start_y, &cep->end_x, &cep->end_y, 1, 0.0);
 		pa_set_tool_boundaries(cep, cep->start_x + cep->view_x, cep->start_y + cep->view_y, cep->end_x + cep->view_x, cep->end_y + cep->view_y);

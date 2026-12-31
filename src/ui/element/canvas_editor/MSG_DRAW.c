@@ -233,7 +233,7 @@ void pa_canvas_editor_MSG_DRAW(T3GUI_ELEMENT * d, int c)
 			}
 		}
 	}
-	if(t3f_key[ALLEGRO_KEY_G])
+	if(t3f_key_held(ALLEGRO_KEY_G))
 	{
 		tx = ((int)(t3gui_get_mouse_x() - d->x) / canvas_editor->view_zoom) * canvas_editor->view_zoom + canvas_editor->view_zoom / 2 + d->x;
 		ty = ((int)(t3gui_get_mouse_y() - d->y) / canvas_editor->view_zoom) * canvas_editor->view_zoom + canvas_editor->view_zoom / 2 + d->y;

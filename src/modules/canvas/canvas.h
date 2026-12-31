@@ -9,7 +9,7 @@
 typedef struct
 {
 
-	ALLEGRO_BITMAP *** bitmap;
+	T3F_BITMAP *** bitmap;
 	int offset_x;
 	int offset_y;
 	int width;

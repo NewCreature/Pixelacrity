@@ -118,7 +118,7 @@ void pa_canvas_editor_MSG_MOUSEDOWN(T3GUI_ELEMENT * d, int c)
 			case PA_TOOL_FLOOD_FILL:
 			{
 				pa_set_window_message("Processing flood fill...");
-				if(t3f_key[ALLEGRO_KEY_LSHIFT] || t3f_key[ALLEGRO_KEY_RSHIFT])
+				if(t3f_key_held(ALLEGRO_KEY_LSHIFT) || t3f_key_held(ALLEGRO_KEY_RSHIFT))
 				{
 					tx = canvas_editor->hover_x / canvas_editor->canvas->bitmap_size;
 					ty = canvas_editor->hover_y / canvas_editor->canvas->bitmap_size;
@@ -142,7 +142,7 @@ void pa_canvas_editor_MSG_MOUSEDOWN(T3GUI_ELEMENT * d, int c)
 						}
 					}
 				}
-				else if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND])
+				else if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND))
 				{
 					flood_fill_queue = pa_create_queue("Flood Fill");
 					if(flood_fill_queue)
@@ -211,7 +211,7 @@ void pa_canvas_editor_MSG_MOUSEDOWN(T3GUI_ELEMENT * d, int c)
 			case PA_TOOL_REPLACE:
 			{
 				pa_set_window_message("Processing color replace...");
-				if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND])
+				if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND))
 				{
 					flood_fill_queue = pa_create_queue("Replace Color");
 					if(flood_fill_queue)

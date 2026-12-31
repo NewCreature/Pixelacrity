@@ -140,7 +140,7 @@ void pa_canvas_editor_MSG_MOUSEUP(T3GUI_ELEMENT * d, int c)
 			canvas_editor->snap_end_x = canvas_editor->release_x;
 			canvas_editor->snap_end_y = canvas_editor->release_y;
 
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				pa_snap_coordinates(canvas_editor->click_x, canvas_editor->click_y, &canvas_editor->snap_end_x, &canvas_editor->snap_end_y, 0, ALLEGRO_PI / 16.0);
 			}
@@ -166,7 +166,7 @@ void pa_canvas_editor_MSG_MOUSEUP(T3GUI_ELEMENT * d, int c)
 			canvas_editor->snap_end_x = canvas_editor->release_x;
 			canvas_editor->snap_end_y = canvas_editor->release_y;
 
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				pa_snap_coordinates(canvas_editor->click_x, canvas_editor->click_y, &canvas_editor->snap_end_x, &canvas_editor->snap_end_y, 1, 0.0);
 			}
@@ -192,7 +192,7 @@ void pa_canvas_editor_MSG_MOUSEUP(T3GUI_ELEMENT * d, int c)
 			canvas_editor->snap_end_x = canvas_editor->release_x;
 			canvas_editor->snap_end_y = canvas_editor->release_y;
 
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				pa_snap_coordinates(canvas_editor->click_x, canvas_editor->click_y, &canvas_editor->snap_end_x, &canvas_editor->snap_end_y, 1, 0.0);
 			}
@@ -222,7 +222,7 @@ void pa_canvas_editor_MSG_MOUSEUP(T3GUI_ELEMENT * d, int c)
 			canvas_editor->snap_end_x = canvas_editor->release_x;
 			canvas_editor->snap_end_y = canvas_editor->release_y;
 
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				pa_snap_coordinates(canvas_editor->click_x, canvas_editor->click_y, &canvas_editor->snap_end_x, &canvas_editor->snap_end_y, 1, 0.0);
 			}
@@ -248,7 +248,7 @@ void pa_canvas_editor_MSG_MOUSEUP(T3GUI_ELEMENT * d, int c)
 			canvas_editor->snap_end_x = canvas_editor->release_x;
 			canvas_editor->snap_end_y = canvas_editor->release_y;
 
-			if(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL])
+			if(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL))
 			{
 				pa_snap_coordinates(canvas_editor->click_x, canvas_editor->click_y, &canvas_editor->snap_end_x, &canvas_editor->snap_end_y, 1, 0.0);
 			}

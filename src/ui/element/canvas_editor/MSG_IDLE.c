@@ -150,31 +150,31 @@ void pa_canvas_editor_MSG_IDLE(T3GUI_ELEMENT * d, int c)
 		canvas_editor->simulate_mouse_move = false;
 	}
 
-	if(t3f_key[ALLEGRO_KEY_PGUP])
+	if(t3f_key_pressed(ALLEGRO_KEY_PGUP))
 	{
 		canvas_editor->current_layer++;
-		t3f_key[ALLEGRO_KEY_PGUP] = 0;
+		t3f_use_key_press(ALLEGRO_KEY_PGUP);
 	}
-	if(t3f_key[ALLEGRO_KEY_PGDN])
+	if(t3f_key_pressed(ALLEGRO_KEY_PGDN))
 	{
 		if(canvas_editor->current_layer > 0)
 		{
 			canvas_editor->current_layer--;
 		}
-		t3f_key[ALLEGRO_KEY_PGDN] = 0;
+		t3f_use_key_press(ALLEGRO_KEY_PGDN);
 	}
-	if(t3f_key[ALLEGRO_KEY_C] && !(t3f_key[ALLEGRO_KEY_LCTRL] || t3f_key[ALLEGRO_KEY_RCTRL] || t3f_key[ALLEGRO_KEY_COMMAND]))
+	if(t3f_key_pressed(ALLEGRO_KEY_C) && !(t3f_key_held(ALLEGRO_KEY_LCTRL) || t3f_key_held(ALLEGRO_KEY_RCTRL) || t3f_key_held(ALLEGRO_KEY_COMMAND)))
 	{
 		pa_get_canvas_dimensions(canvas_editor->canvas, &frame_x, &frame_y, &frame_width, &frame_height, 0, false);
 		canvas_editor->view_x = frame_x + frame_width / 2 - (d->w / 2) / canvas_editor->view_zoom;
 		canvas_editor->view_y = frame_y + frame_height / 2 - (d->h / 2) / canvas_editor->view_zoom;
 		canvas_editor->view_fx = canvas_editor->view_x;
 		canvas_editor->view_fy = canvas_editor->view_y;
-		t3f_key[ALLEGRO_KEY_C] = 0;
+		t3f_use_key_press(ALLEGRO_KEY_C);
 	}
 	if(canvas_editor->tool_state == PA_TOOL_STATE_OFF && d->flags & D_GOTMOUSE)
 	{
-		if(t3f_key[ALLEGRO_KEY_LSHIFT] || t3f_key[ALLEGRO_KEY_RSHIFT])
+		if(t3f_key_held(ALLEGRO_KEY_LSHIFT) || t3f_key_held(ALLEGRO_KEY_RSHIFT))
 		{
 			i = -1;
 		}
